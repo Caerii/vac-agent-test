@@ -11,6 +11,10 @@ def index():
 def health():
     return jsonify({'healthy': True})
 
+@app.route('/users')
+def users():
+    return jsonify([{'id': 1, 'name': 'John Doe'}, {'id': 2, 'name': 'Jane Smith'}])
+
 # TODO: Add more endpoints
 
 if __name__ == '__main__':
