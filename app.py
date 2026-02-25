@@ -9,6 +9,18 @@ def index():
 
 @app.route('/health')
 def health():
+    return "OK"
+
+@app.route('/api/info')
+def api_info():
+    return {
+        "app": "vac-agent-test",
+        "status": "running",
+        "endpoints": ["/health", "/version", "/users", "/api/info"]
+}
+
+@app.route('/health')
+def health():
     return jsonify({'healthy': True})
 
 # TODO: Add more endpoints
